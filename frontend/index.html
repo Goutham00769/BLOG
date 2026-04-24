@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Inkwell — A Blogging Platform</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;0,8..60,600;1,8..60,300;1,8..60,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-inner">
+      <a class="brand" href="#" onclick="showPage('home')">
+        <span class="brand-icon">✒</span>
+        <span class="brand-text">Inkwell</span>
+      </a>
+      <div class="nav-links" id="navLinks">
+        <a href="#" onclick="showPage('home')" class="nav-link">Stories</a>
+        <span id="navAuth">
+          <a href="#" onclick="showPage('login')" class="nav-link">Sign In</a>
+          <a href="#" onclick="showPage('register')" class="nav-btn">Join</a>
+        </span>
+        <span id="navUser" style="display:none">
+          <a href="#" onclick="showPage('create')" class="nav-link">Write</a>
+          <span class="nav-username" id="navUsername"></span>
+          <a href="#" onclick="logout()" class="nav-link nav-logout">Sign Out</a>
+        </span>
+      </div>
+      <button class="hamburger" id="hamburger" onclick="toggleMenu()">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- TOAST NOTIFICATION -->
+  <div class="toast" id="toast"></div>
+
+  <!-- ==================== HOME PAGE ==================== -->
+  <div id="page-home" class="page active">
+    <header class="hero">
+      <div class="hero-bg"></div>
+      <div class="hero-content">
+        <p class="hero-eyebrow">A place for thoughtful writing</p>
+        <h1 class="hero-title">Where <em>words</em><br/>find their <em>home</em></h1>
+        <p class="hero-sub">Read, write, and connect through stories that matter.</p>
+        <div class="hero-cta" id="heroCta">
+          <a href="#" onclick="showPage('register')" class="btn-primary">Start Writing</a>
+          <a href="#" onclick="scrollToPosts()" class="btn-ghost">Read Stories</a>
+        </div>
+      </div>
+      <div class="hero-deco">
+        <div class="deco-circle c1"></div>
+        <div class="deco-circle c2"></div>
+        <div class="deco-line l1"></div>
+        <div class="deco-line l2"></div>
+      </div>
+    </header>
+
+    <section class="posts-section" id="postsSection">
+      <div class="section-header">
+        <h2>Latest Stories</h2>
+        <div class="section-line"></div>
+      </div>
+      <div class="posts-grid" id="postsGrid">
+        <div class="loading-state">
+          <div class="spinner"></div>
+          <p>Loading stories…</p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ==================== LOGIN PAGE ==================== -->
+  <div id="page-login" class="page">
+    <div class="auth-container">
+      <div class="auth-deco">
+        <div class="auth-deco-text">"Words are our most inexhaustible source of magic."</div>
+        <div class="auth-deco-attr">— J.K. Rowling</div>
+      </div>
+      <div class="auth-form-wrap">
+        <div class="auth-form-inner">
+          <div class="auth-logo">✒ Inkwell</div>
+          <h2 class="auth-title">Welcome back</h2>
+          <p class="auth-sub">Sign in to continue your story.</p>
+          <form class="auth-form" onsubmit="handleLogin(event)">
+            <div class="form-group">
+              <label for="loginUsername">Username</label>
+              <input type="text" id="loginUsername" placeholder="your username" autocomplete="username" required />
+            </div>
+            <div class="form-group">
+              <label for="loginPassword">Password</label>
+              <input type="password" id="loginPassword" placeholder="••••••••" autocomplete="current-password" required />
+            </div>
+            <button type="submit" class="btn-form" id="loginBtn">Sign In</button>
+            <div class="auth-error" id="loginError"></div>
+          </form>
+          <p class="auth-switch">Don't have an account? <a href="#" onclick="showPage('register')">Join Inkwell</a></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== REGISTER PAGE ==================== -->
+  <div id="page-register" class="page">
+    <div class="auth-container">
+      <div class="auth-deco">
+        <div class="auth-deco-text">"There is no greater agony than bearing an untold story inside you."</div>
+        <div class="auth-deco-attr">— Maya Angelou</div>
+      </div>
+      <div class="auth-form-wrap">
+        <div class="auth-form-inner">
+          <div class="auth-logo">✒ Inkwell</div>
+          <h2 class="auth-title">Begin your journey</h2>
+          <p class="auth-sub">Create your account and start writing.</p>
+          <form class="auth-form" onsubmit="handleRegister(event)">
+            <div class="form-group">
+              <label for="regUsername">Username</label>
+              <input type="text" id="regUsername" placeholder="choose a username" minlength="3" maxlength="30" required />
+            </div>
+            <div class="form-group">
+              <label for="regPassword">Password</label>
+              <input type="password" id="regPassword" placeholder="min. 6 characters" minlength="6" required />
+            </div>
+            <div class="form-group">
+              <label for="regConfirm">Confirm Password</label>
+              <input type="password" id="regConfirm" placeholder="repeat password" required />
+            </div>
+            <button type="submit" class="btn-form" id="registerBtn">Create Account</button>
+            <div class="auth-error" id="registerError"></div>
+          </form>
+          <p class="auth-switch">Already have an account? <a href="#" onclick="showPage('login')">Sign in</a></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== CREATE/EDIT POST PAGE ==================== -->
+  <div id="page-create" class="page">
+    <div class="editor-container">
+      <div class="editor-header">
+        <h2 id="editorTitle">New Story</h2>
+        <button class="btn-cancel" onclick="showPage('home')">← Back</button>
+      </div>
+      <form class="editor-form" onsubmit="handleSavePost(event)">
+        <input type="hidden" id="editPostId" />
+        <div class="form-group">
+          <input type="text" id="postTitle" class="editor-title-input" placeholder="Your story title…" maxlength="150" required />
+        </div>
+        <div class="form-group">
+          <textarea id="postContent" class="editor-content-input" placeholder="Tell your story…" rows="16" required></textarea>
+        </div>
+        <div class="editor-actions">
+          <button type="submit" class="btn-primary" id="savePostBtn">Publish</button>
+          <button type="button" class="btn-ghost" onclick="showPage('home')">Cancel</button>
+        </div>
+        <div class="auth-error" id="postError"></div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== SINGLE POST PAGE ==================== -->
+  <div id="page-post" class="page">
+    <div class="post-container">
+      <div class="post-back">
+        <a href="#" onclick="showPage('home')">← All Stories</a>
+      </div>
+      <article class="post-article" id="postArticle">
+        <div class="loading-state"><div class="spinner"></div></div>
+      </article>
+
+      <section class="comments-section" id="commentsSection">
+        <h3 class="comments-title">Responses</h3>
+        <div id="commentFormWrap" style="display:none">
+          <form class="comment-form" onsubmit="handleAddComment(event)">
+            <textarea id="commentText" placeholder="Share your thoughts…" rows="3" required></textarea>
+            <button type="submit" class="btn-primary btn-sm">Post Response</button>
+            <div class="auth-error" id="commentError"></div>
+          </form>
+        </div>
+        <div id="commentLoginPrompt" class="comment-login-prompt" style="display:none">
+          <a href="#" onclick="showPage('login')">Sign in</a> to leave a response.
+        </div>
+        <div class="comments-list" id="commentsList">
+          <div class="loading-state"><div class="spinner"></div></div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <span class="brand-text">✒ Inkwell</span>
+      <span class="footer-copy">© 2025 — A place for stories</span>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
